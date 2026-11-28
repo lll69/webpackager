@@ -149,6 +149,10 @@ export type RawPublicPath =
 			assetInfo?: import("../lib/Compilation").AssetInfo
 	  ) => string);
 /**
+ * Function name/definition to map file path.
+ */
+export type PublicPathFunction = string;
+/**
  * The name of the runtime chunk. If set a runtime chunk with this name is created or an existing entrypoint is used as runtime.
  */
 export type EntryRuntime = false | string;
@@ -617,6 +621,10 @@ export type WebassemblyModuleFilename = string;
  * Worker public path. Much like the public path, this sets the location where the worker script file is intended to be found. If not set, webpack will use the publicPath. Don't set this option unless your worker scripts are located at a different path from your other script files.
  */
 export type WorkerPublicPath = string;
+/**
+ * Worker public path function. Much like the public path function, this sets the location where the worker script file is intended to be found. If not set, webpack will use the publicPathFunction. Don't set this option unless your worker scripts are located at a different path from your other script files.
+ */
+export type WorkerPublicPathFunction = string;
 /**
  * The number of parallel processed modules in the compilation.
  */
@@ -1146,6 +1154,10 @@ export interface EntryDescription {
 	 * The 'publicPath' specifies the public URL address of the output files when referenced in a browser.
 	 */
 	publicPath?: PublicPath;
+	/**
+	 * Function name/definition to map file path.
+	 */
+	publicPathFunction?: PublicPathFunction;
 	/**
 	 * The name of the runtime chunk. If set a runtime chunk with this name is created or an existing entrypoint is used as runtime.
 	 */
@@ -2214,6 +2226,10 @@ export interface Output {
 	 */
 	publicPath?: PublicPath;
 	/**
+	 * Function name/definition to map file path.
+	 */
+	publicPathFunction?: PublicPathFunction;
+	/**
 	 * This option enables loading async chunks via a custom script type, such as script type="module".
 	 */
 	scriptType?: ScriptType;
@@ -2261,6 +2277,10 @@ export interface Output {
 	 * Worker public path. Much like the public path, this sets the location where the worker script file is intended to be found. If not set, webpack will use the publicPath. Don't set this option unless your worker scripts are located at a different path from your other script files.
 	 */
 	workerPublicPath?: WorkerPublicPath;
+	/**
+	 * Worker public path function. Much like the public path function, this sets the location where the worker script file is intended to be found. If not set, webpack will use the publicPathFunction. Don't set this option unless your worker scripts are located at a different path from your other script files.
+	 */
+	workerPublicPathFunction?: WorkerPublicPathFunction;
 	/**
 	 * The method of loading WebAssembly Modules (methods included by default are 'fetch' (web/WebWorker), 'async-node' (node.js), but others might be added by plugins).
 	 */
@@ -3038,6 +3058,10 @@ export interface EntryDescriptionNormalized {
 	 */
 	publicPath?: PublicPath;
 	/**
+	 * Function name/definition to map file path.
+	 */
+	publicPathFunction?: PublicPathFunction;
+	/**
 	 * The name of the runtime chunk. If set a runtime chunk with this name is created or an existing entrypoint is used as runtime.
 	 */
 	runtime?: EntryRuntime;
@@ -3562,6 +3586,10 @@ export interface OutputNormalized {
 	 */
 	publicPath?: PublicPath;
 	/**
+	 * Function name/definition to map file path.
+	 */
+	publicPathFunction?: PublicPathFunction;
+	/**
 	 * This option enables loading async chunks via a custom script type, such as script type="module".
 	 */
 	scriptType?: ScriptType;
@@ -3605,6 +3633,10 @@ export interface OutputNormalized {
 	 * Worker public path. Much like the public path, this sets the location where the worker script file is intended to be found. If not set, webpack will use the publicPath. Don't set this option unless your worker scripts are located at a different path from your other script files.
 	 */
 	workerPublicPath?: WorkerPublicPath;
+	/**
+	 * Worker public path function. Much like the public path function, this sets the location where the worker script file is intended to be found. If not set, webpack will use the publicPathFunction. Don't set this option unless your worker scripts are located at a different path from your other script files.
+	 */
+	workerPublicPathFunction?: WorkerPublicPathFunction;
 	/**
 	 * The method of loading WebAssembly Modules (methods included by default are 'fetch' (web/WebWorker), 'async-node' (node.js), but others might be added by plugins).
 	 */
