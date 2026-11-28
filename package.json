@@ -1,8 +1,8 @@
 {
-  "name": "webpack",
+  "name": "webpack-packager",
   "version": "5.94.0",
-  "author": "Tobias Koppers @sokra",
-  "description": "Packs ECMAScript/CommonJs/AMD modules for the browser. Allows you to split your codebase into multiple bundles, which can be loaded on demand. Supports loaders to preprocess files, i.e. json, jsx, es7, css, less, ... and your custom stuff.",
+  "author": "lll69",
+  "description": "A webpack fork that helps build single-file & self-contained HTML",
   "license": "MIT",
   "dependencies": {
     "@types/estree": "^1.0.5",
@@ -119,17 +119,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/webpack/webpack.git"
+    "url": "https://github.com/lll69/webpack-packager-patches"
   },
-  "funding": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/webpack"
-  },
-  "homepage": "https://github.com/webpack/webpack",
-  "bugs": "https://github.com/webpack/webpack/issues",
+  "homepage": "https://lll69.github.io/webpack-packager-patches",
   "main": "lib/index.js",
   "bin": {
-    "webpack": "bin/webpack.js"
+    "webpackager": "bin/webpack.js"
   },
   "types": "types.d.ts",
   "files": [
